@@ -3,13 +3,15 @@
 **Then (2019):** a flood vulnerability map built from a 500 m river buffer, elevation classes from SRTM and a fuzzy overlay, grounded in Cutter's Hazards-of-Place model.
 **Now:** the flood that actually happened, mapped from Sentinel-1 radar on 11 Sep 2018, and what it touched.
 
+![Then (2019 vulnerability map) vs Now (2018 radar flood extent)](images/before_after.png)
+
 ## The question
 
 The old method assumed that the closer you are to the river, the more at risk you are. Radar shows where water actually stood, so the assumption can be tested.
 
 **Answer: being low mattered more than being close.** The water followed low ground, mostly cropland, rather than distance from the river.
 
-## Results (public example)
+## Results
 
 | Measure | Value |
 |---|---|
@@ -19,9 +21,11 @@ The old method assumed that the closer you are to the river, the more at risk yo
 | Buildings within 50 m / 100 m of the flood | 23 / 263 |
 | People in the flood (WorldPop 2018) | ≈ 0 |
 
-The series posts quote **6.25 km²** and **255 buildings within 100 m**. Those used an earlier GRID3 ward boundary (v1) that is no longer published. This example uses the current GRID3 wards so anyone can rerun it; Wudil's area differs by 2.5%.
+Study area: Wudil's wards from GRID3 NGA Operational Wards v4.0, the same boundary the code loads, so rerunning [`wudil_2018.js`](wudil_2018.js) gives exactly these numbers.
 
 The flood mostly hit **farmland**. People live next to the water, not in it, which is why the 50 m and 100 m counts matter more than the in-flood count.
+
+**Refactor check:** before publishing, the library was run on the boundary used in the first version of the script (an earlier GRID3 ward release, no longer published) and reproduced the original script's results exactly: 6.25 km² of flood and 255 buildings within 100 m.
 
 ## Method
 

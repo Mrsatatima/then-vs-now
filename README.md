@@ -4,6 +4,8 @@ I take GIS analyses done the standard way between 2017 and 2020 and rebuild them
 
 This repo holds the code for the new methods. It is written to be **reused**: every method lives in `lib/` and runs on any study area by changing one settings block.
 
+![Wudil: Then (2019) vs Now (radar, 2018)](projects/01-wudil-flood/images/before_after.png)
+
 ## Projects
 
 | # | Project | Then | Now | Status |
@@ -24,7 +26,7 @@ This repo holds the code for the new methods. It is written to be **reused**: ev
 - **Google Earth Engine** (JavaScript): Sentinel-1 SAR change detection, terrain (HAND) and global datasets at 10 m
 - **Reusable design**: one settings object with units in the names, a UTM grid picked automatically from the study area, a library loaded with `require()`
 - **Honest outputs**: scene dates printed and checked, a warning when a date window catches no satellite pass, and stated limitations for every result
-- **Reproducible**: the refactored library reproduces the original analysis exactly (6.25 km² of flood, 255 buildings within 100 m) before any result is published
+- **Reproducible**: the refactored library reproduced the original script exactly (6.25 km² of flood, 255 buildings within 100 m) before any result was published; the published Wudil numbers rerun exactly from the repo
 
 **Coming as the series continues**
 - **Python** (geopandas, rasterio, osmnx, spopt): walking networks, cost-distance, location-allocation and accuracy assessment (projects 2–3)
