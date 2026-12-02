@@ -49,12 +49,7 @@ projects/                one folder per Then vs Now project
 
 ## Run it on your own area
 
-1. In the [Earth Engine Code Editor](https://code.earthengine.google.com/), open **Scripts → NEW → Repository** and create `then-vs-now`.
-2. Copy `lib/flood_sar.js` into it as `lib/flood_sar`.
-3. Copy `projects/01-wudil-flood/wudil_2018.js` into a new script, change the `require()` path to your username, and edit the settings: study area, dates, orbit.
-4. Run. Check that the console says **✓ Flood scenes found** before trusting any number.
-
-Find the right orbit for your area by filtering `COPERNICUS/S1_GRD` to your dates and printing `relativeOrbitNumber_start`.
+Each project folder has its own **Run it** section, because the tools differ: Earth Engine projects run in the Code Editor, Python projects in a notebook, R projects in RStudio. Start from the project closest to your problem.
 
 ## Data
 

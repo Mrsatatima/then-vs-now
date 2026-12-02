@@ -33,6 +33,19 @@ The flood mostly hit **farmland**. People live next to the water, not in it, whi
 
 Code: [`wudil_2018.js`](wudil_2018.js) with settings, [`lib/flood_sar.js`](../../lib/flood_sar.js) with the method.
 
+## Run it on your own area
+
+1. Open the [Earth Engine Code Editor](https://code.earthengine.google.com/) and create a new script.
+2. Paste in [`wudil_2018.js`](wudil_2018.js). It loads the method straight from the public library with `require('users/mrsatatima/then-vs-now:lib/flood_sar')`, so there is nothing else to copy.
+3. Edit the settings only:
+   - `studyArea`: your boundary as a FeatureCollection (an asset, or a catalogue layer such as `WM/geoLab/geoBoundaries/600/ADM2` filtered by name)
+   - `baselineStart/End` (dry period) and `floodStart/End` (the flood)
+   - `relativeOrbit` and `orbitPass`: find them by filtering `COPERNICUS/S1_GRD` to your area and dates and printing `relativeOrbitNumber_start` and `orbitProperties_pass`
+4. Run. Check that the console says **✓ Flood scenes found** before trusting any number.
+5. Optional: click **RUN** on the export task in the Tasks tab to get the flood as a GeoTIFF for QGIS.
+
+To change the method itself, copy [`lib/flood_sar.js`](../../lib/flood_sar.js) into your own Earth Engine repo and point `require()` at your copy.
+
 ## Limitations
 
 - **Open water only.** Water under crops, trees or between buildings can make radar brighter (double bounce), so it is missed. The extent is a lower bound.
